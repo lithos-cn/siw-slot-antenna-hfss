@@ -1,6 +1,6 @@
 # 8 GHz SIW Slot Antenna — HFSS Models
 
-Saved Ansys HFSS project files for a substrate integrated waveguide (SIW) slot-antenna design study targeting 8 GHz.
+Saved Ansys HFSS project files and the final written report for a substrate integrated waveguide (SIW) slot-antenna design study targeting 8 GHz.
 
 ## Contents
 
@@ -38,6 +38,10 @@ These are saved model revisions; a verified final model has not yet been selecte
 
 The `.aedtresults` directories are not included. The saved solved-state flag does not mean cached solution data is included; a fresh solve may be required. This repository snapshot has not been re-solved or independently validated.
 
+## Final report
+
+The written project report is `report/siw-slot-antenna-8ghz-final-report.pdf` ("8 GHz SIW Slot Antenna Simulation for Radar Applications", Electromagnetic Fields and Waves course project). This copy differs from the submitted version only in that the author names and student numbers on the title page have been removed; all technical content is unchanged.
+
 ## Repository scope
 
-This initial snapshot contains model files only, together with repository documentation. It excludes generated solver data, autosave files, presentation templates, and report drafts. Original model files are preserved without modification.
+This repository contains the model files in `models/`, the final report in `report/`, and repository documentation. It excludes generated solver data, autosave files, presentation templates, and report drafts. Original model files are preserved without modification.
