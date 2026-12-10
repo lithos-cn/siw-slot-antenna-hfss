@@ -10,7 +10,7 @@ The repository holds the written report, the result figures taken from it, and t
 | --- | --- |
 | `report/siw-slot-antenna-8ghz-final-report.pdf` | Final project report, 35 pages (author names and student numbers removed from the title page; technical content unchanged). |
 | `report/figures/` | The five result figures from report Section 5, cropped from the PDF as PNG. |
-| `models/siw-slot-antenna-8ghz.aedt` | The HFSS project that matches the report (filename of the saved original: `Project2_in2024_2.aedt`). |
+| `models/siw-slot-antenna-8ghz.aedt` | The Ansys HFSS project that produced the reported results. |
 
 ## Design summary
 
