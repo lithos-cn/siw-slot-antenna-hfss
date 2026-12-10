@@ -1,8 +1,8 @@
-# 8 GHz SIW Slot Antenna — Design Study and HFSS Models
+# 8 GHz SIW Slot Antenna — Design, Simulation and Report
 
 Design and full-wave simulation study of a substrate integrated waveguide (SIW) slot antenna for X-band radar applications, operating at 8 GHz. The work covers the equivalent-waveguide design theory, microstrip-to-SIW transition, longitudinal slot radiators, HFSS parametric optimisation, and the simulated impedance and radiation performance.
 
-The written report is the main document of this repository; the `models/` directory archives the saved HFSS project revisions produced along the way.
+The repository holds the written report, the result figures taken from it, and the single HFSS project file that produced those results.
 
 ## Contents
 
@@ -10,7 +10,7 @@ The written report is the main document of this repository; the `models/` direct
 | --- | --- |
 | `report/siw-slot-antenna-8ghz-final-report.pdf` | Final project report, 35 pages (author names and student numbers removed from the title page; technical content unchanged). |
 | `report/figures/` | The five result figures from report Section 5, cropped from the PDF as PNG. |
-| `models/*.aedt` | Seven saved Ansys HFSS project revisions, original filenames preserved. |
+| `models/siw-slot-antenna-8ghz.aedt` | The HFSS project that matches the report (filename of the saved original: `Project2_in2024_2.aedt`). |
 
 ## Design summary
 
@@ -96,30 +96,41 @@ The 3D total gain peaks at 5.94 dBi and falls to −20.72 dBi on the back side, 
 
 PEC conductors of zero thickness, a perfectly uniform isotropic substrate, and no connector or probe transition: in a real board, conductor thickness and roughness, via plating quality, material tolerance and the feeding interface would all add loss and shift the resonance. The reported S₁₁ is therefore a best-case simulation, and fabrication plus measurement is needed to confirm it.
 
-## HFSS model revisions
+## The HFSS model
 
-`models/` contains seven saved revisions; the report describes the final optimised geometry rather than a specific file:
+`models/siw-slot-antenna-8ghz.aedt` is the project that corresponds to the report; every number and figure in Section 5 comes from it. Saved settings, read from the file:
 
-| File | Description |
-| --- | --- |
-| `project1(finish2).aedt` | Most complete revision; saved with a solved-state flag. |
-| `project1(finish).aedt` | Same saved geometry and solution settings, different solution/display state. |
-| `project1.aedt` | Earlier project revision. |
-| `tryout.aedt`, `tryout1.aedt`, `tryout2.aedt`, `tryout3.aedt` | Trial revisions. |
+| Item | Value in the file | Report reference |
+| --- | --- | --- |
+| Product | Ansys Electronics Desktop **2024 R2** (kernel 24) | figure watermarks "Ansys 2024 R2" |
+| Design / solution type | `HFSSDesign1`, `HFSS Terminal Network` | Section 4.1 |
+| Substrate box | 60 × 19.2 × 0.508 mm, Rogers RT/duroid 5880 | Table 4.1 |
+| Via rows | centres at y = 1 mm and y = 18.2 mm → a = 17.2 mm; radius 0.3 mm; 1 mm pitch | d = 0.6 mm, p = 1.0 mm, p/d = 1.67 |
+| Feed and taper | feed 1.58 mm wide, tapered polyline to the SIW aperture | W₁ = 1.58 mm |
+| Slots | two rectangles 15 × 0.8 mm at y = 8.425 mm and y = 9.975 mm | s_l = 15 mm, s_w = 0.8 mm, offset ±0.775 mm from the 9.6 mm centreline |
+| Port | Lumped port, 50 Ω, on a 1.56 mm wide terminal | Section 4.7 |
+| Setup1 | 8 GHz, max ΔS 0.02, up to 20 passes | 8 GHz adaptive |
+| Sweep | fast, 4–12 GHz, 401 points | Section 4.7 |
+| Boundaries | Perfect E top/bottom metal, radiation boundary on the air box, infinite sphere for far field | Section 4.6 |
 
-What the archived revisions contain (checked in `project1(finish2).aedt`): Ansys Electronics Desktop Student 2025 R2, design `HFSSDesign1`, HFSS Terminal Network solution type, adaptive solution at 8 GHz, fast frequency sweep 6–12 GHz with 121 points, maximum 20 adaptive passes, maximum delta S 0.02.
+Thus the file, the report tables and the figure watermarks agree on geometry, port type, sweep range and solver version.
 
-Known gap: those revisions use a wave port and a 6–12 GHz sweep, while the report describes a lumped port and a 4–12 GHz sweep. The `.aedt` file that produced the reported results is therefore not identified among the archived revisions, and no file here has been re-solved to reproduce the reported numbers. The report is the authoritative description of the final design.
+### Opening and re-solving
 
-## Opening and re-solving
-
-1. Open a `.aedt` file in a compatible version of Ansys Electronics Desktop / HFSS.
+1. Open `models/siw-slot-antenna-8ghz.aedt` in Ansys Electronics Desktop 2024 R2 or newer.
 2. Inspect geometry, materials, port, boundaries and `Setup1` before solving.
-3. Validate the model, then solve `Setup1` and its frequency sweep.
-4. Regenerate the S-parameter and far-field reports from the resulting solution.
+3. Validate, then solve `Setup1` and its frequency sweep.
+4. Regenerate the S-parameter and far-field reports from the new solution.
 
-`.aedtresults` directories are not included: the solved-state flags do not mean cached solution data is present, so a fresh solve is required.
+The `.aedtresults` directory is **not** included: the cached solution data (mesh, fields, 5 adaptive passes) would add about 136 MB, and a fresh solve is required in any case on a different machine.
+
+## Provenance
+
+- The model was recovered from a local archive of the project folder. Its original filename was `Project2_in2024_2.aedt`; it has been renamed for clarity here and is otherwise unmodified.
+- The solution files in the archive's `Project2_in2024_2.aedtresults` are timestamped 2026-05-23 13:06–13:07, and the report PDF was created 2026-05-23 15:47 — the results and the report come from the same working session. The `.aedt` itself was last saved 2026-05-26, i.e. re-opened after the report was written.
+- Earlier design iterations (`project1*.aedt`, `tryout*.aedt`, `Project2_in2024.aedt`) were kept out of this repository: they use a 40 mm board, a wave port or 12.8 × 1.0 mm centred-ish slots, and do not correspond to the reported results.
+- The same archive also contained the unrelated reference models `SIW_slot_array_antennas_3_fine*.aedt` (3.2–3.8 GHz, fully parametric array example created in 2023); they are not part of this project.
 
 ## Repository scope
 
-This repository contains the final report, the archived model revisions, and documentation. It excludes generated solver data, autosave files, presentation templates, and intermediate report drafts. Original model files are preserved without modification.
+This repository contains the final report, its result figures, the matching HFSS project file, and this documentation. Generated solver data, autosave files, presentation templates, intermediate report drafts and the earlier design iterations are not included.
