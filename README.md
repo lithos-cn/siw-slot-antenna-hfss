@@ -123,14 +123,3 @@ Thus the file, the report tables and the figure watermarks agree on geometry, po
 4. Regenerate the S-parameter and far-field reports from the new solution.
 
 The `.aedtresults` directory is **not** included: the cached solution data (mesh, fields, 5 adaptive passes) would add about 136 MB, and a fresh solve is required in any case on a different machine.
-
-## Provenance
-
-- The model was recovered from a local archive of the project folder. Its original filename was `Project2_in2024_2.aedt`; it has been renamed for clarity here and is otherwise unmodified.
-- The solution files in the archive's `Project2_in2024_2.aedtresults` are timestamped 2026-05-23 13:06–13:07, and the report PDF was created 2026-05-23 15:47 — the results and the report come from the same working session. The `.aedt` itself was last saved 2026-05-26, i.e. re-opened after the report was written.
-- Earlier design iterations (`project1*.aedt`, `tryout*.aedt`, `Project2_in2024.aedt`) were kept out of this repository: they use a 40 mm board, a wave port or 12.8 × 1.0 mm centred-ish slots, and do not correspond to the reported results.
-- The same archive also contained the unrelated reference models `SIW_slot_array_antennas_3_fine*.aedt` (3.2–3.8 GHz, fully parametric array example created in 2023); they are not part of this project.
-
-## Repository scope
-
-This repository contains the final report, its result figures, the matching HFSS project file, and this documentation. Generated solver data, autosave files, presentation templates, intermediate report drafts and the earlier design iterations are not included.
