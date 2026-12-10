@@ -9,6 +9,7 @@ The written report is the main document of this repository; the `models/` direct
 | Path | Description |
 | --- | --- |
 | `report/siw-slot-antenna-8ghz-final-report.pdf` | Final project report, 35 pages (author names and student numbers removed from the title page; technical content unchanged). |
+| `report/figures/` | The five result figures from report Section 5, cropped from the PDF as PNG. |
 | `models/*.aedt` | Seven saved Ansys HFSS project revisions, original filenames preserved. |
 
 ## Design summary
@@ -32,7 +33,7 @@ The antenna is a two-slot longitudinal SIW antenna fed by a 50 Ω microstrip lin
 
 The design flow is: equivalent SIW dimensions → dominant-mode check → microstrip feed and tapered transition → slot geometry from λ_g/2 → HFSS parametric optimisation of slot length, width, offset and positions.
 
-## Simulated performance (from the report)
+## Simulated results (from the report)
 
 | Metric | Value |
 | --- | --- |
@@ -45,7 +46,55 @@ The design flow is: equivalent SIW dimensions → dominant-mode check → micros
 | Radiation efficiency | 96.45% |
 | HPBW (φ = 0° / φ = 90°) | 55.7° / 111.3° |
 
-The report also discusses the observed parametric trends (slot length dominates resonant frequency, slot width controls coupling and matching depth, lateral offset controls radiation), the limitations of an idealised model (PEC conductors, no connector model), and future work (extended slot arrays, via-loaded or stepped transitions for wider bandwidth, fabrication and measurement).
+The five plots below are the HFSS exports reproduced in Section 5 of the report (pages 28–31); the numbers are HFSS marker readouts, not values re-derived here.
+
+### Reflection coefficient and impedance bandwidth
+
+Over the 4–12 GHz sweep the antenna shows one well-isolated resonance: S₁₁ sits near 0 dB outside the operating band, so the tapered transition and the SIW cavity do not introduce spurious resonances. The minimum is −18.2 dB at 8.00 GHz, and the −10 dB crossings are at 7.8819 GHz and 8.1157 GHz, giving
+
+- absolute bandwidth: 8.1157 − 7.8819 = **233.8 MHz**
+- fractional bandwidth: 233.8 / 8000 = **2.92%**
+
+The narrow bandwidth is typical of a resonant-slot SIW antenna working in a single dominant mode; the −18.2 dB depth shows that the taper and the slot offset together match the structure at resonance.
+
+![Wideband S₁₁ response, 4–12 GHz](report/figures/fig-5-1-s11-wideband.png)
+*Figure 5.1 — Wideband S₁₁ response over the 4–12 GHz sweep.*
+
+![Zoomed S₁₁ near resonance](report/figures/fig-5-2-s11-zoomed.png)
+*Figure 5.2 — Zoomed view near resonance; the −10 dB markers are at 7.8819 GHz and 8.1157 GHz.*
+
+### Radiation pattern and half-power beamwidth
+
+The main beam points at θ ≈ 0° (broadside), as expected for a broad-wall longitudinal-slot design. Peak realised gain is 5.86 dBi at θ ≈ 358°, so the −3 dB level is 2.86 dBi. The crossings give
+
+- φ = 0° plane: 27.91° and 332.18° → **HPBW ≈ 55.7°**
+- φ = 90° plane: 55.53° and 304.23° → **HPBW ≈ 111.3°**
+
+The asymmetry is physical: along the SIW axis the two slots act as a short array and narrow the beam, while across the guide the effective aperture is limited to the slot width and the guide width, widening it. No significant sidelobe or back-lobe radiation appears in the polar plot.
+
+![Polar realised gain pattern at 8 GHz](report/figures/fig-5-3-pattern-polar.png)
+*Figure 5.3 — Polar realised gain pattern at 8 GHz (φ = 90° red, φ = 0° blue).*
+
+![Rectangular realised gain plot for HPBW extraction](report/figures/fig-5-4-gain-rectangular.png)
+*Figure 5.4 — Rectangular realised gain plot used for the HPBW readout; marker m1 = 5.8591 dBi at θ = 358.0°.*
+
+### Gain and radiation efficiency
+
+The 3D total gain peaks at 5.94 dBi and falls to −20.72 dBi on the back side, confirming broadside radiation. Realised gain at broadside is 5.86 dBi, slightly below total gain because of the residual impedance mismatch. Radiation efficiency is 96.45%, i.e. almost all accepted power is radiated; the low-loss Rogers RT/duroid 5880 substrate and the field confinement of the via rows are the main reasons.
+
+![3D total gain pattern at 8 GHz](report/figures/fig-5-5-gain-3d.png)
+*Figure 5.5 — 3D total gain pattern at 8 GHz; maximum 5.94 dBi.*
+
+### Parametric trends observed during optimisation
+
+- **Slot length `s_l`** — the most sensitive parameter for the resonant frequency: longer slots shift S₁₁ down in frequency, shorter slots shift it up. The final 15 mm is well below the initial λ_g/2 ≈ 19 mm estimate, reflecting the finite guide length, the nearby taper and mutual coupling between the two slots.
+- **Slot width `S_w`** — controls coupling strength and matching depth: wider slots couple more strongly but give a shallower, broader dip; 0.8 mm gave the best compromise with a −18.2 dB minimum.
+- **Lateral offset** — a centred slot radiates almost nothing; 0.775 mm gave enough coupling from the TE₁₀ surface current without over-coupling.
+- **Slot positions** — the finite SIW section creates a standing-wave field, so the positions change both radiated power and the input impedance.
+
+### Limitations stated in the report
+
+PEC conductors of zero thickness, a perfectly uniform isotropic substrate, and no connector or probe transition: in a real board, conductor thickness and roughness, via plating quality, material tolerance and the feeding interface would all add loss and shift the resonance. The reported S₁₁ is therefore a best-case simulation, and fabrication plus measurement is needed to confirm it.
 
 ## HFSS model revisions
 
